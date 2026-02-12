@@ -1,0 +1,165 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Fredoka", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #fff0f7, #ffd6ea 55%, #ffc3dd);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- PRELOADER ---------- */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #fff0f7, #ffd6ea 55%, #ffc3dd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* ---------- ENVELOPE ---------- */
+#envelope {
+  position: relative;
+  width: 180px;
+  height: 120px;
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(135deg, #ff8fbf, #ff4f96);
+  left: 0;
+  transform-origin: center;
+  transition: transform 0.7s ease;
+}
+
+.flap.top { top: 0; }
+.flap.bottom { bottom: 0; }
+
+#envelope.open .flap.top {
+  transform: rotateX(-180deg);
+}
+
+#envelope.open .flap.bottom {
+  transform: rotateX(180deg);
+}
+
+/* ---------- LOVE BUTTON ---------- */
+#loveBtn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #ff8fbf, #ff4f96);
+  font-family: "Pacifico", cursive;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 18px 40px rgba(255,79,150,0.6);
+  transition: transform 0.25s ease;
+}
+
+#loveBtn:hover { transform: scale(1.1); }
+
+#envelope.open #loveBtn {
+  transform: scale(0);
+  transition-delay: 0.3s;
+}
+
+/* ---------- CARDS ---------- */
+.card-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  display: none;
+  width: min(90%, 520px);
+  padding: 2.3rem;
+  border-radius: 26px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 70px rgba(255,105,180,0.35);
+}
+
+.card.active {
+  display: block;
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: #ff7ab5;
+}
+
+h1 {
+  font-family: "Pacifico", cursive;
+  font-size: 2.5rem;
+  color: #ff4f96;
+  margin: 1rem 0;
+}
+
+.subtitle { margin-bottom: 1.4rem; }
+
+/* ---------- BUTTONS ---------- */
+.btn-area {
+  position: relative;
+  height: 100px;
+}
+
+.btn {
+  padding: 0.8rem 2.5rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #ff8fbf, #ff4f96);
+}
+
+.no { position: absolute; }
+
+.beg-text { font-size: 2.3rem; }
+
+/* ---------- SMALLER IMAGES ---------- */
+.love-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 12px;
+  margin-top: 1rem;
+}
+
+.love-gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(255,79,150,0.3);
+  
+}
+.img5{
+  margin-left: 169px;
+}
